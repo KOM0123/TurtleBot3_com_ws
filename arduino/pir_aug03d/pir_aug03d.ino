@@ -21,7 +21,7 @@ void loop() {
 
   Serial.print("raw=");
   Serial.print(raw);
-  Serial.print("  움직임=");
+  Serial.print("움직임=");
   Serial.println(motion ? "감지됨" : "없음");
 
   delay(300);
