@@ -5,8 +5,11 @@
 > 브랜치·커밋 기록을 그대로 옮겨 왔습니다.
 >
 > - **팀**: COM 2인 (김찬중, 권오민) · 2026.08.21 졸업 프로젝트 시연
-> - **내 담당 (권오민)**: Nav2·SLAM 준비와 실공간 매핑, 하드웨어 조립, ArUco 마커 인식·도킹 오차 계산, 사람 감지,
->   센서 브리지(Arduino 센서 보드, 후방 초음파 펌웨어 수정), 상태 노드(배터리·측정 로그) — 자세한 분담은 [팀원 역할](#팀원-역할)
+> - **내 담당 (권오민) · 인식 / HMI 파트**
+>   - 관제 대시보드(PyQt5 `com_gui`) · PM2 프로세스 관리
+>   - Arduino 센서 브리지(`sensor_bridge`, 후방 초음파·온습도·불꽃·조이스틱) · TFT HMI
+>   - SLAM·Nav2 준비와 실공간 매핑 · ArUco 마커 인식(도킹 좌우·거리 오차 계산, 사람 감지) · 상태 노드(`status`)
+> - 역할 분담의 근거는 발표자료 2번 슬라이드(팀 소개)입니다: [`docs/presentation/COM_TurtleBot3_발표자료.pptx`](docs/presentation/COM_TurtleBot3_발표자료.pptx) — 자세한 분담은 [팀원 역할](#팀원-역할)
 
 **ROS 2 Humble · Nav2 · ArUco 정밀 도킹 기반 실내 자율주행 방문자 안내 로봇**
 
@@ -236,13 +239,15 @@ ros2 service call /cancel_mission std_srvs/srv/Trigger   # 임무 취소 → REA
 
 ## 팀원 역할
 
-| 김찬중 | 권오민 |
-|---|---|
-| 서류 7종 + 발표 PPT 작성 | Nav2·SLAM 준비, 하드웨어 조립, 실공간 매핑 |
-| 환경 세팅, bringup + 카메라 캘리브레이션 | aruco 마커 인식·정밀 도킹 오차 계산·사람 감지 |
-| voice 음성 안내 | sensor_bridge, status(배터리·측정 로그·상태 발행) |
-| **service_manager** (상태머신·ArUco 정밀 도킹) | |
-| HMI(TFT+조이스틱), 목적지 메뉴 UI | |
+| | 김찬중 | 권오민 |
+|---|---|---|
+| 파트 | 임무 로직 (MISSION LOGIC) | 인식 / HMI (PERCEPTION / HMI) |
+| 담당 | 문서 7종 + 발표 PPT 작성 | 관제 대시보드(PyQt5 `com_gui`) + PM2 프로세스 관리 |
+| | 환경 세팅, 조립, 카메라 캘리브레이션 | Arduino 센서 브리지(`sensor_bridge`) + TFT HMI |
+| | voice 음성 안내 | SLAM·Nav2 준비, 실공간 매핑 |
+| | **service_manager** (상태머신·ArUco 정밀 도킹) | ArUco 마커 인식·도킹 오차 계산·사람 감지, status(배터리·측정 로그·상태 발행) |
+
+발표자료 2번 슬라이드(팀 소개) 기준입니다.
 
 **공동**: `com_interfaces` 메시지 정의, 통합 테스트 및 시연.
 
